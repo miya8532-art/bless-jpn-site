@@ -20,10 +20,10 @@
   --void-2:#11141D;
   --ink:#12151F;
   --ink-2:#39404F;
-  --paper:#E9EDF4;
-  --card:#F2F5FA;
-  --mist:#DFE4EE;
-  --line:#CDD5E3;
+  --paper:#D9DFE9;
+  --card:#E4E9F1;
+  --mist:#CBD3E2;
+  --line:#B6C1D4;
   --line-d:rgba(255,255,255,.11);
   --violet:#7C6CFF;
   --cyan:#46D9F5;
@@ -133,6 +133,11 @@ h2{font-family:var(--jp);font-weight:900;font-size:clamp(25px,3.8vw,34px);letter
 .str .it p{margin-top:15px;color:var(--gray);font-size:13.8px}
 @media(max-width:800px){.str{grid-template-columns:1fr;gap:36px}}
 
+/* ══ for companies ══ */
+.corp{margin-top:44px;max-width:720px;border-left:4px solid;border-image:var(--grad) 1;padding-left:32px}
+.corp p{color:var(--ink-2);font-size:14.5px;margin-bottom:16px}
+.corp .chips{margin-top:22px}
+
 /* ══ works ══ */
 .wk{margin-top:54px;border:1px solid var(--line-d);border-radius:16px;background:rgba(255,255,255,.03);position:relative;overflow:hidden}
 .wk::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad)}
@@ -218,7 +223,7 @@ footer .fr a:hover{color:var(--cyan)}
 
 /* dark<->light buffer */
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;
-  background:linear-gradient(180deg,rgba(233,237,244,0),var(--paper));pointer-events:none}
+  background:linear-gradient(180deg,rgba(217,223,233,0),var(--paper));pointer-events:none}
 .dark{position:relative}
 .dark::before{content:"";position:absolute;left:0;right:0;top:0;height:110px;
   background:linear-gradient(180deg,var(--paper),rgba(10,12,19,0));pointer-events:none}
@@ -317,6 +322,22 @@ footer .fr a:hover{color:var(--cyan)}
       <div class="it rv">
         <h3>全世代に届く<br>大会設計</h3>
         <p>子どもからシニアまで楽しめるタイトル選定と運営設計。地域イベントに求められる「誰もが参加できる場」をつくります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOR COMPANIES ══════ -->
+<section id="corporate">
+  <div class="wrap">
+    <p class="eye rv">FOR COMPANIES</p>
+    <h2 class="rv">企業・団体のみなさまへ</h2>
+    <p class="sub rv">eスポーツを活用するのは、自治体だけではありません。</p>
+    <div class="corp rv">
+      <p>社内交流イベントや周年行事、福利厚生、採用・研修の場面で、eスポーツを取り入れる企業が増えています。世代や部署を越えて同じルールで盛り上がれることが、eスポーツの強みです。</p>
+      <p>BLESS-JPNは、企業のインナーイベントとしてのeスポーツ大会の企画・運営にも対応します。目的と規模に合わせたタイトル選定から、会場設営、当日進行、社内向け配信まで。「ゲームに詳しい社員がいない」という状態からでも、まるごとお任せいただけます。</p>
+      <div class="chips">
+        <span class="chip">社内交流イベント</span><span class="chip">周年行事・懇親会</span><span class="chip">福利厚生</span><span class="chip">採用・研修イベント</span><span class="chip">労働組合・団体行事</span>
       </div>
     </div>
   </div>
