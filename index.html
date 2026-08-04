@@ -196,7 +196,9 @@ h2{font-family:var(--jp);font-weight:900;font-size:clamp(25px,3.8vw,34px);letter
 .cf input:focus,.cf select:focus,.cf textarea:focus{outline:none;border-color:var(--cyan);background:rgba(255,255,255,.08)}
 .cf input:user-invalid,.cf textarea:user-invalid{border-color:#FF5C7A}
 .cf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.cf button{margin-top:12px;width:100%;border:0;cursor:pointer;font-family:inherit}
+.cf .agree{font-size:12px;color:var(--gray-d);margin:4px 0 14px;text-align:center}
+.cf .agree a{color:var(--cyan);border-bottom:1px solid rgba(70,217,245,.4)}
+.cf button{margin-top:0;width:100%;border:0;cursor:pointer;font-family:inherit}
 .cf button[disabled]{opacity:.55;cursor:default}
 .cf .msg{margin:18px 0 0;font-size:13.5px;min-height:1.2em;text-align:center}
 .cf .msg.ok{color:var(--cyan)}
@@ -219,7 +221,7 @@ footer .fr a:hover{color:var(--violet)}
 }
 </style>
 </head>
-<body data-build="2026-08-04-v4">
+<body>
 <a class="skip" href="#main">本文へスキップ</a>
 
 <!-- signature: scroll playhead -->
@@ -351,8 +353,8 @@ footer .fr a:hover{color:var(--violet)}
         <span class="h">「東三河eスポーツチャレンジ2026」を開催しました</span>
       </a>
       <a class="ni" href="#top">
-        <span class="d">2026.08.—</span><span class="t">お知らせ</span>
-        <span class="h">コーポレートサイトを公開しました<!-- 公開日を記入 --></span>
+        <span class="d">2026.08.05</span><span class="t">お知らせ</span>
+        <span class="h">コーポレートサイトを公開しました</span>
       </a>
     </div>
   </div>
@@ -415,6 +417,7 @@ footer .fr a:hover{color:var(--violet)}
         <textarea id="f-body" name="body" rows="5" placeholder="開催時期、想定規模、ご予算など、決まっている範囲でお聞かせください。"></textarea>
       </div>
       <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <p class="agree">送信により、<a href="privacy.html">プライバシーポリシー</a>に同意いただいたものとみなします。</p>
       <button type="submit" class="btn btn-a" id="cf-btn">送信する</button>
       <p class="msg" id="cf-msg" role="status" aria-live="polite"></p>
     </form>
@@ -431,7 +434,7 @@ footer .fr a:hover{color:var(--violet)}
 <path fill="url(#lg2)" d="M553.9 18.2 L607.6 48.0 L553.9 77.8 Z"/>
 </svg></a>
     <div class="fr">
-      <p><a href="#">プライバシーポリシー（準備中）</a></p>
+      <p><a href="privacy.html">プライバシーポリシー</a></p>
       <p>© 2026 BLESS-JPN Inc.</p>
     </div>
   </div>
