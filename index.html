@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLESS-JPN株式会社｜eスポーツイベントの企画・制作・運営</title>
+<meta name="description" content="eスポーツ大会の企画から会場運営、ライブ配信までワンストップ。BLESS-JPN株式会社（愛知県名古屋市）は、自治体・企業のeスポーツイベントを全国で企画・制作・運営します。">
+<meta name="keywords" content="eスポーツ,イベント,企画,運営,大会,配信,愛知,名古屋">
+<meta property="og:title" content="BLESS-JPN株式会社｜eスポーツイベントの企画・制作・運営">
+<meta property="og:description" content="eスポーツ大会の企画から会場運営、ライブ配信までワンストップ。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C6CFF'/%3E%3Cstop offset='1' stop-color='%2346D9F5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='%230A0C13'/%3E%3Cpath d='M12 9 L23 16 L12 23 Z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Noto+Sans+JP:wght@400;500;700&family=Unbounded:wght@600;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#0A0C13;
+  --void-2:#11141D;
+  --ink:#12151F;
+  --ink-2:#39404F;
+  --paper:#FFFFFF;
+  --mist:#F3F5FA;
+  --line:#E3E7F0;
+  --line-d:rgba(255,255,255,.11);
+  --violet:#7C6CFF;
+  --cyan:#46D9F5;
+  --grad:linear-gradient(120deg,#7C6CFF,#46D9F5);
+  --gray:#626C82;
+  --gray-d:#8891A5;
+  --jp:'Zen Kaku Gothic New',sans-serif;
+  --en:'Unbounded',sans-serif;
+  --body:'Noto Sans JP',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --rail:76px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.9;font-size:15.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+
+/* ── skip link ── */
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--ink);color:#fff;padding:12px 20px}
+.skip:focus{left:12px;top:12px}
+
+/* ══ signature: playhead rail ══ */
+.rail{position:fixed;left:34px;top:0;bottom:0;width:1px;background:var(--line);z-index:30;pointer-events:none}
+.rail .past{position:absolute;left:0;top:0;width:1px;background:var(--grad);height:0}
+.rail .head{position:absolute;left:-6px;top:0;width:0;height:0;
+  border-left:13px solid var(--violet);border-top:8px solid transparent;border-bottom:8px solid transparent;
+  transform:translateY(-8px);transition:border-left-color .4s}
+.rail .mark{position:absolute;left:-2.5px;width:6px;height:6px;border-radius:50%;background:var(--line)}
+body.on-dark .rail{background:var(--line-d)}
+body.on-dark .rail .mark{background:rgba(255,255,255,.22)}
+@media(max-width:1160px){.rail{display:none}}
+
+/* ══ header ══ */
+.hd{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s,box-shadow .35s}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:block;width:150px;color:var(--ink);transition:color .35s}
+.brand svg{width:100%;height:auto;display:block}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{font-size:13px;font-weight:500;letter-spacing:.05em;color:var(--ink-2);transition:color .2s}
+.nav a:hover{color:var(--violet)}
+.nav .cta{background:var(--ink);color:#fff;font-weight:700;padding:10px 20px;border-radius:6px;transition:background .25s,transform .15s}
+.nav .cta:hover{color:#fff;background:var(--violet);transform:translateY(-1px)}
+.hd.lit .brand{color:#fff}
+.hd.lit .nav a{color:rgba(255,255,255,.78)}
+.hd.lit .nav a:hover{color:var(--cyan)}
+.hd.lit .nav .cta{background:#fff;color:var(--ink)}
+.hd.lit .nav .cta:hover{background:var(--cyan);color:var(--ink)}
+.hd.stuck{background:rgba(255,255,255,.9);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.hd.stuck .brand{color:var(--ink)}
+.hd.stuck .nav a{color:var(--ink-2)}
+.hd.stuck .nav .cta{background:var(--ink);color:#fff}
+@media(max-width:880px){.nav a:not(.cta){display:none}.brand{width:126px}}
+
+/* ══ hero ══ */
+.hero{position:relative;background:var(--void);color:#fff;padding:186px 0 132px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(780px 420px at 76% 6%,rgba(124,108,255,.20),transparent 62%),
+             radial-gradient(620px 380px at 96% 62%,rgba(70,217,245,.13),transparent 64%);}
+.scan{position:absolute;inset:0;opacity:.5;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.017) 3px 4px)}
+.hero .wrap{position:relative;z-index:2}
+.tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;color:var(--cyan);display:inline-flex;align-items:center;gap:11px;margin-bottom:30px}
+.tag::before{content:"";width:24px;height:1px;background:var(--cyan)}
+h1{font-family:var(--jp);font-weight:900;font-size:clamp(38px,6.6vw,68px);line-height:1.3;letter-spacing:.025em}
+h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-top:30px;max-width:530px;color:#BFC6D6;font-size:15.5px}
+.acts{display:flex;gap:14px;margin-top:44px;flex-wrap:wrap}
+.btn{display:inline-block;font-weight:700;font-size:14px;padding:15px 32px;border-radius:7px;letter-spacing:.04em;transition:transform .15s,box-shadow .25s,background .25s,color .25s,border-color .25s}
+.btn-a{background:var(--grad);color:#0A0C13}
+.btn-a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(124,108,255,.34)}
+.btn-b{border:1px solid rgba(255,255,255,.34);color:#fff}
+.btn-b:hover{border-color:var(--cyan);color:var(--cyan)}
+@media(max-width:640px){.hero{padding:146px 0 96px}}
+
+/* ══ section base ══ */
+section{padding:112px 0}
+.eye{font-family:var(--en);font-weight:600;font-size:11.5px;letter-spacing:.2em;color:var(--violet);margin-bottom:14px}
+h2{font-family:var(--jp);font-weight:900;font-size:clamp(25px,3.8vw,34px);letter-spacing:.03em;line-height:1.45}
+.sub{margin-top:16px;color:var(--gray);max-width:640px;font-size:14.5px}
+.dark{background:var(--void);color:#fff}
+.dark .eye{color:var(--cyan)}
+.dark .sub{color:var(--gray-d)}
+.mist{background:var(--mist)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .75s cubic-bezier(.2,.7,.3,1),transform .75s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ══ services ══ */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:54px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:42px 38px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .3s,border-color .3s}
+.card::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(18,21,31,.09);border-color:transparent}
+.card:hover::after{opacity:1}
+.card .no{font-family:var(--en);font-weight:600;font-size:11.5px;letter-spacing:.16em;color:var(--violet)}
+.card h3{font-family:var(--jp);font-weight:900;font-size:22px;margin:14px 0 16px;line-height:1.55}
+.card p{color:var(--gray);font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{font-size:12px;font-weight:500;color:var(--ink-2);background:var(--mist);border-radius:99px;padding:5px 14px}
+@media(max-width:800px){.svc{grid-template-columns:1fr}}
+
+/* ══ strength ══ */
+.str{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:54px}
+.str .it h3{font-family:var(--jp);font-weight:900;font-size:18.5px;line-height:1.65;letter-spacing:.02em}
+.str .it h3::before{content:"";display:block;width:32px;height:3px;background:var(--grad);border-radius:2px;margin-bottom:20px}
+.str .it p{margin-top:15px;color:var(--gray);font-size:13.8px}
+@media(max-width:800px){.str{grid-template-columns:1fr;gap:36px}}
+
+/* ══ works ══ */
+.wk{margin-top:54px;border:1px solid var(--line-d);border-radius:16px;background:rgba(255,255,255,.03);position:relative;overflow:hidden}
+.wk::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad)}
+.wk-body{display:grid;grid-template-columns:1.35fr 1fr;gap:0}
+.wk-main{padding:44px 42px}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#0A0C13;background:var(--grad);border-radius:5px;padding:5px 12px;font-weight:500}
+.wk h3{font-family:var(--jp);font-weight:900;font-size:clamp(21px,2.9vw,28px);margin:18px 0 14px;line-height:1.5}
+.wk .desc{color:#C3CAD9;font-size:14.5px}
+.dark-chips .chip{background:rgba(255,255,255,.07);color:#D5DBE8}
+.link{display:inline-flex;align-items:center;gap:9px;margin-top:28px;font-weight:700;font-size:14px;
+  color:#fff;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:5px;transition:color .25s,border-color .25s,gap .25s}
+.link svg{width:15px;height:15px}
+.link:hover{color:var(--cyan);border-color:var(--cyan);gap:13px}
+.spec{border-left:1px solid var(--line-d);padding:44px 38px;display:flex;flex-direction:column;gap:22px;justify-content:center}
+.spec div{display:flex;flex-direction:column;gap:5px}
+.spec dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--gray-d)}
+.spec dd{font-size:13.5px;color:#DCE2ED;line-height:1.7}
+@media(max-width:860px){
+  .wk-body{grid-template-columns:1fr}
+  .wk-main{padding:34px 26px 30px}
+  .spec{border-left:none;border-top:1px solid var(--line-d);padding:30px 26px 34px;gap:18px}
+}
+
+/* ══ news ══ */
+.news{margin-top:48px;border-top:1px solid var(--line)}
+.ni{display:grid;grid-template-columns:118px 92px 1fr;gap:22px;align-items:center;padding:23px 6px;border-bottom:1px solid var(--line);transition:background .2s}
+.ni:hover{background:var(--paper)}
+.ni .d{font-family:var(--mono);font-size:12.5px;color:var(--gray)}
+.ni .t{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--violet);border:1px solid rgba(124,108,255,.42);border-radius:99px;text-align:center;padding:3px 0}
+.ni .h{font-size:14.5px;font-weight:500}
+@media(max-width:640px){.ni{grid-template-columns:104px 1fr;grid-template-rows:auto auto;gap:8px 14px}.ni .h{grid-column:1/-1}}
+
+/* ══ company ══ */
+.co{margin-top:48px;border-top:2px solid var(--ink);max-width:780px}
+.co .r{display:grid;grid-template-columns:184px 1fr;border-bottom:1px solid var(--line)}
+.co dt{font-weight:700;font-size:13.5px;padding:21px 14px;letter-spacing:.04em}
+.co dd{font-size:14px;padding:21px 18px;color:var(--ink-2)}
+.co dd small{color:var(--gray);font-size:12px}
+@media(max-width:560px){.co .r{grid-template-columns:104px 1fr}}
+
+/* ══ contact ══ */
+.ct{text-align:center;position:relative;overflow:hidden}
+.ct::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(680px 340px at 50% 108%,rgba(124,108,255,.22),transparent 65%)}
+.ct .wrap{position:relative;z-index:2}
+.ct h2{color:#fff}
+.ct p{color:var(--gray-d);margin:20px auto 36px;max-width:520px;font-size:14.5px}
+.cf{max-width:640px;margin:0 auto;text-align:left}
+.cf .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cf .fld{margin-bottom:18px}
+.cf label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#D3D9E6;margin-bottom:8px}
+.cf label i{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--cyan);
+  border:1px solid rgba(70,217,245,.45);border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:1px}
+.cf input,.cf select,.cf textarea{width:100%;font-family:inherit;font-size:14.5px;color:#fff;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:8px;
+  padding:13px 15px;transition:border-color .2s,background .2s;-webkit-appearance:none;appearance:none}
+.cf textarea{resize:vertical;min-height:120px;line-height:1.8}
+.cf select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238891A5' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 15px center;background-size:11px;padding-right:40px}
+.cf option{background:#11141D;color:#fff}
+.cf input::placeholder,.cf textarea::placeholder{color:#5D6679}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:none;border-color:var(--cyan);background:rgba(255,255,255,.08)}
+.cf input:user-invalid,.cf textarea:user-invalid{border-color:#FF5C7A}
+.cf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cf button{margin-top:12px;width:100%;border:0;cursor:pointer;font-family:inherit}
+.cf button[disabled]{opacity:.55;cursor:default}
+.cf .msg{margin:18px 0 0;font-size:13.5px;min-height:1.2em;text-align:center}
+.cf .msg.ok{color:var(--cyan)}
+.cf .msg.ng{color:#FF7C93}
+.ct .note{font-family:var(--mono);font-size:10.5px;color:var(--gray-d);margin-top:20px;letter-spacing:.06em}
+@media(max-width:640px){.cf .row{grid-template-columns:1fr;gap:0}}
+
+/* ══ footer ══ */
+footer{border-top:1px solid var(--line);padding:42px 0;background:var(--paper)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+footer .brand{width:132px}
+footer .fr{font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.04em;text-align:right;line-height:2}
+footer .fr a{border-bottom:1px solid var(--line)}
+footer .fr a:hover{color:var(--violet)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .card,.ph img,.btn{transition:none}
+}
+</style>
+</head>
+<body data-build="2026-08-04-v4">
+<a class="skip" href="#main">本文へスキップ</a>
+
+<!-- signature: scroll playhead -->
+<div class="rail" aria-hidden="true"><span class="past"></span><span class="head"></span></div>
+
+<header class="hd lit" id="hd">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="BLESS-JPN ホーム"><svg viewBox="0 0 963 96" role="img" aria-label="BLESS-JPN">
+<defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C6CFF"/><stop offset="1" stop-color="#46D9F5"/></linearGradient></defs>
+<path fill="currentColor" d="M73.983796875 48.998374999999996 76.18537500000001 43.980828125Q87.2701875 44.262421875 94.5405859375 47.436828125000005Q101.810984375 50.611234375 105.356578125 56.1280390625Q108.90217187500001 61.64484375 108.90217187500001 68.99203125Q108.90217187500001 76.748828125 105.33096875000001 82.86721875Q101.759765625 88.985609375 94.64296875 92.4928046875Q87.526171875 96.0 76.876578125 96.0H6.04165625L13.4400625 46.72L6.04165625 0.0H74.34218750000001Q87.6541875 0.0 95.07817968750001 6.207999999999998Q102.502171875 12.415999999999997 102.502171875 23.37279687499999Q102.502171875 29.439984374999995 99.7117734375 34.9183828125Q96.921375 40.39678125 90.68778125 44.17278125Q84.4541875 47.948781249999996 73.983796875 48.998374999999996ZM32.204484375 89.804859375 22.06703125 77.440203125H69.8111875Q75.520078125 77.440203125 78.7457265625 74.63696875Q81.971375 71.833734375 81.971375 66.8160625Q81.971375 61.875171875 78.47690625 58.828734374999996Q74.9824375 55.782296875 68.172703125 55.782296875H28.7998125V37.657703125H64.58878125Q69.299265625 37.657703125 72.43532031250001 34.9184609375Q75.571375 32.17921875 75.571375 27.443124999999995Q75.571375 23.577468749999994 72.857734375 21.0686328125Q70.14409375 18.559796875000004 65.1008125 18.559796875000004H22.143828125L32.204484375 6.195140624999993L38.834890625 46.72Z M149.78528125 0.0V84.224171875L137.855859375 72.39715625H209.63828125V96.0H123.212875V0.0Z M304.33265625 38.34890625V57.65109375H234.11198437500002V38.34890625ZM252.15970312500002 48.0 245.91328125 86.579375 235.161390625 74.49628125H308.65903125V96.0H219.41765625L226.71367187500002 48.0L219.41765625 0.0H308.01903125V21.503718750000004H235.161390625L245.91328125 9.420625000000001Z M320.921609375 64.537609375H347.90360937500003Q348.51801562500003 68.53128125 351.5900546875 71.4625390625Q354.66209375 74.39379687499999 359.85895312499997 75.993828125Q365.0558125 77.593859375 372.07028125 77.593859375Q381.849609375 77.593859375 387.4432890625 75.0593984375Q393.03696875 72.5249375 393.03696875 67.686453125Q393.03696875 64.051171875 389.83692187500003 61.96474218749999Q386.63687500000003 59.8783125 377.54878125 59.007890625L359.7310625 57.31825Q339.788765625 55.551828125 330.8800078125 48.3326640625Q321.97125 41.1135 321.97125 28.774328124999997Q321.97125 18.790374999999997 327.7824296875 11.903992187499995Q333.593609375 5.017609374999992 344.1279765625 1.4592109374999964Q354.66234375 -2.0991874999999993 368.7935 -2.0991874999999993Q382.64306250000004 -2.0991874999999993 393.35663281250004 1.8560078124999961Q404.07020312500003 5.811203124999992 410.4061875 12.927992187499996Q416.742171875 20.04478125 417.33096875 29.567968750000006H390.34896875000004Q389.8625625 26.137500000000003 387.136125 23.654249999999998Q384.4096875 21.170999999999992 379.64803125000003 19.788570312499992Q374.88637500000004 18.406140624999992 368.25590625 18.406140624999992Q359.321390625 18.406140624999992 354.0861171875 20.786999999999992Q348.85084375 23.167859374999992 348.85084375 27.75034375Q348.85084375 31.104015625000002 351.93568750000003 33.126445312499996Q355.02053125000003 35.148875 363.23821875 36.019296875L382.38709375 37.888140625Q396.006265625 39.1425625 404.2238359375 42.30415625Q412.44140625 45.46575 416.1405859375 50.9441328125Q419.83976562500004 56.422515625 419.83976562500004 64.665703125Q419.83976562500004 74.72646875 413.82378125 82.25284375Q407.807796875 89.77921875 396.940625 93.939203125Q386.073453125 98.0991875 371.583890625 98.0991875Q356.684734375 98.0991875 345.39516406250004 93.9007890625Q334.10559375 89.70239062499999 327.69280468750003 82.12479687499999Q321.28001562500003 74.547203125 320.921609375 64.537609375Z M430.105609375 64.537609375H457.087609375Q457.702015625 68.53128125 460.7740546875 71.4625390625Q463.84609374999997 74.39379687499999 469.04295312499994 75.993828125Q474.23981249999997 77.593859375 481.25428124999996 77.593859375Q491.03360937499997 77.593859375 496.6272890625 75.0593984375Q502.22096875 72.5249375 502.22096875 67.686453125Q502.22096875 64.051171875 499.020921875 61.96474218749999Q495.820875 59.8783125 486.73278124999996 59.007890625L468.9150625 57.31825Q448.97276562499997 55.551828125 440.0640078125 48.3326640625Q431.15524999999997 41.1135 431.15524999999997 28.774328124999997Q431.15524999999997 18.790374999999997 436.96642968749995 11.903992187499995Q442.777609375 5.017609374999992 453.3119765625 1.4592109374999964Q463.84634374999996 -2.0991874999999993 477.97749999999996 -2.0991874999999993Q491.8270625 -2.0991874999999993 502.5406328125 1.8560078124999961Q513.254203125 5.811203124999992 519.5901875 12.927992187499996Q525.926171875 20.04478125 526.51496875 29.567968750000006H499.53296875Q499.0465625 26.137500000000003 496.32012499999996 23.654249999999998Q493.5936875 21.170999999999992 488.83203125 19.788570312499992Q484.070375 18.406140624999992 477.43990625 18.406140624999992Q468.50539062499996 18.406140624999992 463.2701171875 20.786999999999992Q458.03484375 23.167859374999992 458.03484375 27.75034375Q458.03484375 31.104015625000002 461.1196875 33.126445312499996Q464.20453125 35.148875 472.42221874999996 36.019296875L491.57109375 37.888140625Q505.190265625 39.1425625 513.4078359375 42.30415625Q521.62540625 45.46575 525.3245859374999 50.9441328125Q529.023765625 56.422515625 529.023765625 64.665703125Q529.023765625 74.72646875 523.00778125 82.25284375Q516.991796875 89.77921875 506.124625 93.939203125Q495.257453125 98.0991875 480.76789062499995 98.0991875Q465.868734375 98.0991875 454.5791640625 93.9007890625Q443.28959375 89.70239062499999 436.8768046875 82.12479687499999Q430.464015625 74.547203125 430.105609375 64.537609375Z M630.3744375 48.742453125H656.3836562500001V51.96809375Q656.3836562500001 63.25778125 661.042921875 69.20984375Q665.7021875 75.16190625 676.55671875 75.16190625Q687.25765625 75.16190625 692.0961171875 69.5554375Q696.934578125 63.94896875 696.934578125 54.06725V0.0H723.506984375V55.398421875Q723.506984375 68.68484375 717.619 78.2976328125Q711.731015625 87.910421875 701.18384375 93.0048046875Q690.636671875 98.0991875 676.55671875 98.0991875Q662.758359375 98.0991875 652.351984375 92.825609375Q641.945609375 87.55203125 636.2368203125 77.6576484375Q630.52803125 67.763265625 630.52803125 54.06725Z M795.34075 0.0Q807.47509375 0.0 816.191859375 4.108789062500001Q824.908625 8.217578125000003 829.5422109374999 15.679953124999997Q834.175796875 23.14232812499999 834.175796875 33.1006875Q834.175796875 43.059046875 829.5422109374999 50.521421875Q824.908625 57.983796874999996 816.191859375 62.0925859375Q807.47509375 66.201375 795.34075 66.201375H753.7406875V44.928046875H793.7791875Q800.17928125 44.928046875 803.7633359375 41.779203124999995Q807.347390625 38.630359375 807.347390625 33.1006875Q807.347390625 27.49421875 803.7633359375 24.383773437499997Q800.17928125 21.273328124999992 793.7791875 21.273328124999992H756.095859375L768.02528125 8.985484374999999V96.0H741.452875V0.0Z M935.884875 77.4659375 927.7441249999999 79.078703125V0.0H953.49734375V96.0H920.0898281249999L864.588546875 16.998093749999995L872.67809375 15.385328125000001V96.0H846.9248749999999V0.0H881.3051718749999Z"/>
+<path fill="url(#lg1)" d="M553.9 18.2 L607.6 48.0 L553.9 77.8 Z"/>
+</svg></a>
+    <nav class="nav">
+      <a href="#services">事業内容</a>
+      <a href="#strength">強み</a>
+      <a href="#works">実績</a>
+      <a href="#company">会社概要</a>
+      <a class="cta" href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ══════ HERO ══════ -->
+<div class="hero" id="top">
+  <div class="scan" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="tag">ESPORTS EVENT PRODUCTION</p>
+    <h1>eスポーツを、<br><span class="hl">まちの力</span>に。</h1>
+    <p class="lead">大会の企画から会場運営、ライブ配信まで、ひとつの窓口で。<br>体験会から本格大会まで、全国に対応します。</p>
+    <div class="acts">
+      <a class="btn btn-a" href="#contact">イベントの相談をする</a>
+      <a class="btn btn-b" href="#works">実績を見る</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ SERVICES ══════ -->
+<section id="services">
+  <div class="wrap">
+    <p class="eye rv">SERVICES</p>
+    <h2 class="rv">事業内容</h2>
+    <p class="sub rv">リアル会場のイベントプロデュースと、拠点をつなぐオンライン大会。<br>ふたつの領域を、企画から本番まで一気通貫で。</p>
+    <div class="svc">
+      <div class="card rv">
+        <p class="no">PLAN / PRODUCE / OPERATE</p>
+        <h3>eスポーツイベントの<br>企画・制作・運営</h3>
+        <p>大会コンセプトの立案からタイトル選定、会場設計、進行台本、MC・スタッフィング、当日運営まで。規模や目的に合わせたイベントを、ワンストップで形にします。</p>
+        <div class="chips">
+          <span class="chip">企画・提案</span><span class="chip">会場設計</span><span class="chip">大会進行</span><span class="chip">MC・実況</span><span class="chip">当日運営</span>
+        </div>
+      </div>
+      <div class="card rv">
+        <p class="no">ONLINE / BROADCAST</p>
+        <h3>オンライン大会・<br>配信ソリューション</h3>
+        <p>複数拠点をつなぐオンライン大会の設計・運営から、エントリー受付・参加者対応、大会のライブ配信まで。オンラインならではの盛り上がりをつくります。</p>
+        <div class="chips">
+          <span class="chip">オンライン大会設計</span><span class="chip">多拠点接続</span><span class="chip">エントリー管理</span><span class="chip">ライブ配信</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ STRENGTH ══════ -->
+<section class="mist" id="strength">
+  <div class="wrap">
+    <p class="eye rv">STRENGTH</p>
+    <h2 class="rv">選ばれる理由</h2>
+    <div class="str">
+      <div class="it rv">
+        <h3>企画から本番まで、<br>ワンストップ</h3>
+        <p>企画書づくりから当日の運営・配信まで、窓口ひとつで完結。少数精鋭だからこその速さと柔軟さで、イベントを支えます。</p>
+      </div>
+      <div class="it rv">
+        <h3>プロ選手・キャスターの<br>招致ネットワーク</h3>
+        <p>eスポーツの現場で長年培った信頼関係をもとに、プロ選手・実況キャスター・ゲストの出演手配まで対応。大会の「顔」となる人選をご提案します。</p>
+      </div>
+      <div class="it rv">
+        <h3>全世代に届く<br>大会設計</h3>
+        <p>子どもからシニアまで楽しめるタイトル選定と運営設計。地域イベントに求められる「誰もが参加できる場」をつくります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ WORKS ══════ -->
+<section class="dark" id="works">
+  <div class="wrap">
+    <p class="eye rv">WORKS</p>
+    <h2 class="rv">実績</h2>
+    <p class="sub rv">手がけたイベントをご紹介します。</p>
+
+    <article class="wk rv">
+      <div class="wk-body">
+        <div class="wk-main">
+          <span class="badge">2026.08.01 – 08.02</span>
+          <h3>東三河eスポーツチャレンジ2026</h3>
+          <p class="desc">愛知県東三河地域の魅力とeスポーツを体験できる2日間のイベント。格闘ゲームの公認大会、パズルゲームの大会、プロチームを迎えた交流戦、体験会、セミナーなど多彩なプログラムで構成されました。BLESS-JPNは制作・運営に参画し、大会進行と当日運営を担当しています。<!-- ← 担当範囲は実態に合わせて要調整 --></p>
+          <div class="chips dark-chips">
+            <span class="chip">大会運営</span><span class="chip">進行管理</span><span class="chip">出演者アテンド</span><span class="chip">セミナー運営</span>
+          </div>
+          <a class="link" href="https://www.tees.jp/higashimikawa-esports2026/" target="_blank" rel="noopener">
+            イベント公式サイトを見る
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 L15 5 M7 5 h8 v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <dl class="spec">
+          <div><dt>会期</dt><dd>2026年8月1日（土）・2日（日）</dd></div>
+          <div><dt>会場</dt><dd>ホテルアークリッシュ豊橋 ／ 豊橋駅南口駅前広場</dd></div>
+          <div><dt>主催</dt><dd>東三河県庁（愛知県東三河総局）</dd></div>
+          <div><dt>運営事務局</dt><dd>豊橋ケーブルネットワーク株式会社</dd></div>
+          <div><dt>当社担当</dt><dd>制作・運営</dd></div>
+        </dl>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══════ NEWS ══════ -->
+<section class="mist" id="news">
+  <div class="wrap">
+    <p class="eye rv">NEWS</p>
+    <h2 class="rv">ニュース</h2>
+    <div class="news rv">
+      <a class="ni" href="#works">
+        <span class="d">2026.08.04</span><span class="t">実績</span>
+        <span class="h">「東三河eスポーツチャレンジ2026」を開催しました</span>
+      </a>
+      <a class="ni" href="#top">
+        <span class="d">2026.08.—</span><span class="t">お知らせ</span>
+        <span class="h">コーポレートサイトを公開しました<!-- 公開日を記入 --></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ COMPANY ══════ -->
+<section id="company">
+  <div class="wrap">
+    <p class="eye rv">COMPANY</p>
+    <h2 class="rv">会社概要</h2>
+    <dl class="co rv">
+      <div class="r"><dt>社名</dt><dd>BLESS-JPN株式会社</dd></div>
+      <div class="r"><dt>所在地</dt><dd>愛知県名古屋市東区葵1丁目17番14号 エルブ葵607号</dd></div>
+      <div class="r"><dt>設立</dt><dd>2020年7月</dd></div>
+      <div class="r"><dt>法人番号</dt><dd>8180001141990</dd></div>
+      <div class="r"><dt>事業内容</dt><dd>eスポーツイベントの企画・制作・運営／オンライン大会・配信ソリューション</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ══════ CONTACT ══════ -->
+<section class="dark ct" id="contact">
+  <div class="wrap">
+    <p class="eye rv">CONTACT</p>
+    <h2 class="rv">イベントのご相談、<br>お気軽にどうぞ。</h2>
+    <p class="rv">「まずは話を聞いてみたい」という段階でも歓迎です。<br>目的とご予算に合わせて、最適なかたちをご提案します。</p>
+
+    <!-- ▼ 送信先: 下の GAS_URL を Apps Script のウェブアプリURLに差し替えてください ▼ -->
+    <form class="cf rv" id="cf" novalidate>
+      <div class="row">
+        <div class="fld">
+          <label for="f-name">お名前 <i>必須</i></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="fld">
+          <label for="f-org">会社名・団体名</label>
+          <input id="f-org" name="org" type="text" autocomplete="organization">
+        </div>
+      </div>
+      <div class="row">
+        <div class="fld">
+          <label for="f-mail">メールアドレス <i>必須</i></label>
+          <input id="f-mail" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="fld">
+          <label for="f-tel">電話番号</label>
+          <input id="f-tel" name="tel" type="tel" autocomplete="tel">
+        </div>
+      </div>
+      <div class="fld">
+        <label for="f-type">ご相談内容</label>
+        <select id="f-type" name="type">
+          <option>イベントの企画・制作・運営</option>
+          <option>オンライン大会・配信</option>
+          <option>その他・まだ決まっていない</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label for="f-body">詳細・ご希望</label>
+        <textarea id="f-body" name="body" rows="5" placeholder="開催時期、想定規模、ご予算など、決まっている範囲でお聞かせください。"></textarea>
+      </div>
+      <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <button type="submit" class="btn btn-a" id="cf-btn">送信する</button>
+      <p class="msg" id="cf-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="BLESS-JPN ホーム"><svg viewBox="0 0 963 96" role="img" aria-label="BLESS-JPN">
+<defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C6CFF"/><stop offset="1" stop-color="#46D9F5"/></linearGradient></defs>
+<path fill="currentColor" d="M73.983796875 48.998374999999996 76.18537500000001 43.980828125Q87.2701875 44.262421875 94.5405859375 47.436828125000005Q101.810984375 50.611234375 105.356578125 56.1280390625Q108.90217187500001 61.64484375 108.90217187500001 68.99203125Q108.90217187500001 76.748828125 105.33096875000001 82.86721875Q101.759765625 88.985609375 94.64296875 92.4928046875Q87.526171875 96.0 76.876578125 96.0H6.04165625L13.4400625 46.72L6.04165625 0.0H74.34218750000001Q87.6541875 0.0 95.07817968750001 6.207999999999998Q102.502171875 12.415999999999997 102.502171875 23.37279687499999Q102.502171875 29.439984374999995 99.7117734375 34.9183828125Q96.921375 40.39678125 90.68778125 44.17278125Q84.4541875 47.948781249999996 73.983796875 48.998374999999996ZM32.204484375 89.804859375 22.06703125 77.440203125H69.8111875Q75.520078125 77.440203125 78.7457265625 74.63696875Q81.971375 71.833734375 81.971375 66.8160625Q81.971375 61.875171875 78.47690625 58.828734374999996Q74.9824375 55.782296875 68.172703125 55.782296875H28.7998125V37.657703125H64.58878125Q69.299265625 37.657703125 72.43532031250001 34.9184609375Q75.571375 32.17921875 75.571375 27.443124999999995Q75.571375 23.577468749999994 72.857734375 21.0686328125Q70.14409375 18.559796875000004 65.1008125 18.559796875000004H22.143828125L32.204484375 6.195140624999993L38.834890625 46.72Z M149.78528125 0.0V84.224171875L137.855859375 72.39715625H209.63828125V96.0H123.212875V0.0Z M304.33265625 38.34890625V57.65109375H234.11198437500002V38.34890625ZM252.15970312500002 48.0 245.91328125 86.579375 235.161390625 74.49628125H308.65903125V96.0H219.41765625L226.71367187500002 48.0L219.41765625 0.0H308.01903125V21.503718750000004H235.161390625L245.91328125 9.420625000000001Z M320.921609375 64.537609375H347.90360937500003Q348.51801562500003 68.53128125 351.5900546875 71.4625390625Q354.66209375 74.39379687499999 359.85895312499997 75.993828125Q365.0558125 77.593859375 372.07028125 77.593859375Q381.849609375 77.593859375 387.4432890625 75.0593984375Q393.03696875 72.5249375 393.03696875 67.686453125Q393.03696875 64.051171875 389.83692187500003 61.96474218749999Q386.63687500000003 59.8783125 377.54878125 59.007890625L359.7310625 57.31825Q339.788765625 55.551828125 330.8800078125 48.3326640625Q321.97125 41.1135 321.97125 28.774328124999997Q321.97125 18.790374999999997 327.7824296875 11.903992187499995Q333.593609375 5.017609374999992 344.1279765625 1.4592109374999964Q354.66234375 -2.0991874999999993 368.7935 -2.0991874999999993Q382.64306250000004 -2.0991874999999993 393.35663281250004 1.8560078124999961Q404.07020312500003 5.811203124999992 410.4061875 12.927992187499996Q416.742171875 20.04478125 417.33096875 29.567968750000006H390.34896875000004Q389.8625625 26.137500000000003 387.136125 23.654249999999998Q384.4096875 21.170999999999992 379.64803125000003 19.788570312499992Q374.88637500000004 18.406140624999992 368.25590625 18.406140624999992Q359.321390625 18.406140624999992 354.0861171875 20.786999999999992Q348.85084375 23.167859374999992 348.85084375 27.75034375Q348.85084375 31.104015625000002 351.93568750000003 33.126445312499996Q355.02053125000003 35.148875 363.23821875 36.019296875L382.38709375 37.888140625Q396.006265625 39.1425625 404.2238359375 42.30415625Q412.44140625 45.46575 416.1405859375 50.9441328125Q419.83976562500004 56.422515625 419.83976562500004 64.665703125Q419.83976562500004 74.72646875 413.82378125 82.25284375Q407.807796875 89.77921875 396.940625 93.939203125Q386.073453125 98.0991875 371.583890625 98.0991875Q356.684734375 98.0991875 345.39516406250004 93.9007890625Q334.10559375 89.70239062499999 327.69280468750003 82.12479687499999Q321.28001562500003 74.547203125 320.921609375 64.537609375Z M430.105609375 64.537609375H457.087609375Q457.702015625 68.53128125 460.7740546875 71.4625390625Q463.84609374999997 74.39379687499999 469.04295312499994 75.993828125Q474.23981249999997 77.593859375 481.25428124999996 77.593859375Q491.03360937499997 77.593859375 496.6272890625 75.0593984375Q502.22096875 72.5249375 502.22096875 67.686453125Q502.22096875 64.051171875 499.020921875 61.96474218749999Q495.820875 59.8783125 486.73278124999996 59.007890625L468.9150625 57.31825Q448.97276562499997 55.551828125 440.0640078125 48.3326640625Q431.15524999999997 41.1135 431.15524999999997 28.774328124999997Q431.15524999999997 18.790374999999997 436.96642968749995 11.903992187499995Q442.777609375 5.017609374999992 453.3119765625 1.4592109374999964Q463.84634374999996 -2.0991874999999993 477.97749999999996 -2.0991874999999993Q491.8270625 -2.0991874999999993 502.5406328125 1.8560078124999961Q513.254203125 5.811203124999992 519.5901875 12.927992187499996Q525.926171875 20.04478125 526.51496875 29.567968750000006H499.53296875Q499.0465625 26.137500000000003 496.32012499999996 23.654249999999998Q493.5936875 21.170999999999992 488.83203125 19.788570312499992Q484.070375 18.406140624999992 477.43990625 18.406140624999992Q468.50539062499996 18.406140624999992 463.2701171875 20.786999999999992Q458.03484375 23.167859374999992 458.03484375 27.75034375Q458.03484375 31.104015625000002 461.1196875 33.126445312499996Q464.20453125 35.148875 472.42221874999996 36.019296875L491.57109375 37.888140625Q505.190265625 39.1425625 513.4078359375 42.30415625Q521.62540625 45.46575 525.3245859374999 50.9441328125Q529.023765625 56.422515625 529.023765625 64.665703125Q529.023765625 74.72646875 523.00778125 82.25284375Q516.991796875 89.77921875 506.124625 93.939203125Q495.257453125 98.0991875 480.76789062499995 98.0991875Q465.868734375 98.0991875 454.5791640625 93.9007890625Q443.28959375 89.70239062499999 436.8768046875 82.12479687499999Q430.464015625 74.547203125 430.105609375 64.537609375Z M630.3744375 48.742453125H656.3836562500001V51.96809375Q656.3836562500001 63.25778125 661.042921875 69.20984375Q665.7021875 75.16190625 676.55671875 75.16190625Q687.25765625 75.16190625 692.0961171875 69.5554375Q696.934578125 63.94896875 696.934578125 54.06725V0.0H723.506984375V55.398421875Q723.506984375 68.68484375 717.619 78.2976328125Q711.731015625 87.910421875 701.18384375 93.0048046875Q690.636671875 98.0991875 676.55671875 98.0991875Q662.758359375 98.0991875 652.351984375 92.825609375Q641.945609375 87.55203125 636.2368203125 77.6576484375Q630.52803125 67.763265625 630.52803125 54.06725Z M795.34075 0.0Q807.47509375 0.0 816.191859375 4.108789062500001Q824.908625 8.217578125000003 829.5422109374999 15.679953124999997Q834.175796875 23.14232812499999 834.175796875 33.1006875Q834.175796875 43.059046875 829.5422109374999 50.521421875Q824.908625 57.983796874999996 816.191859375 62.0925859375Q807.47509375 66.201375 795.34075 66.201375H753.7406875V44.928046875H793.7791875Q800.17928125 44.928046875 803.7633359375 41.779203124999995Q807.347390625 38.630359375 807.347390625 33.1006875Q807.347390625 27.49421875 803.7633359375 24.383773437499997Q800.17928125 21.273328124999992 793.7791875 21.273328124999992H756.095859375L768.02528125 8.985484374999999V96.0H741.452875V0.0Z M935.884875 77.4659375 927.7441249999999 79.078703125V0.0H953.49734375V96.0H920.0898281249999L864.588546875 16.998093749999995L872.67809375 15.385328125000001V96.0H846.9248749999999V0.0H881.3051718749999Z"/>
+<path fill="url(#lg2)" d="M553.9 18.2 L607.6 48.0 L553.9 77.8 Z"/>
+</svg></a>
+    <div class="fr">
+      <p><a href="#">プライバシーポリシー（準備中）</a></p>
+      <p>© 2026 BLESS-JPN Inc.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var hd = document.getElementById('hd');
+  var dark = Array.prototype.slice.call(document.querySelectorAll('.hero, .dark'));
+  var rail = document.querySelector('.rail');
+  var past = rail.querySelector('.past');
+  var head = rail.querySelector('.head');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // section markers on the rail
+  function placeMarks(){
+    rail.querySelectorAll('.mark').forEach(function(m){ m.remove(); });
+    var docH = document.body.scrollHeight;
+    document.querySelectorAll('main section').forEach(function(s){
+      var m = document.createElement('span');
+      m.className = 'mark';
+      m.style.top = (s.offsetTop / docH * 100) + '%';
+      rail.appendChild(m);
+    });
+  }
+
+  function frame(){
+    var y = window.scrollY;
+    var max = document.body.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(y / max, 1) : 0;
+    past.style.height = (p * 100) + '%';
+    head.style.top = (p * 100) + '%';
+
+    hd.classList.toggle('stuck', y > 40);
+
+    // header colour follows the band behind it
+    var mid = y + 35, lit = false;
+    for (var i = 0; i < dark.length; i++){
+      var el = dark[i], t = el.offsetTop, b = t + el.offsetHeight;
+      if (mid >= t && mid < b){ lit = true; break; }
+    }
+    hd.classList.toggle('lit', lit && y <= 40);
+    document.body.classList.toggle('on-dark', lit);
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (!ticking){ requestAnimationFrame(function(){ frame(); ticking = false; }); ticking = true; }
+  }, {passive:true});
+  window.addEventListener('resize', function(){ placeMarks(); frame(); });
+  placeMarks(); frame();
+
+  // reveals
+  var els = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)){
+    els.forEach(function(e){ e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){ io.observe(e); });
+  }
+  // ── contact form ──
+  // ▼ Apps Script のウェブアプリURLに差し替えてください ▼
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbxngUNrvb1N7V8xQaqXfSsJm4A9lUzexfS1hocF7zn2emERlXowxFZL8eIu4D0pJlDj/exec';
+
+  var cf = document.getElementById('cf');
+  if (cf) {
+    var btn = document.getElementById('cf-btn');
+    var msg = document.getElementById('cf-msg');
+    cf.addEventListener('submit', function(e){
+      e.preventDefault();
+      msg.className = 'msg'; msg.textContent = '';
+
+      if (!cf.checkValidity()){
+        msg.className = 'msg ng';
+        msg.textContent = '未入力の必須項目があります。ご確認ください。';
+        cf.reportValidity();
+        return;
+      }
+      if (GAS_URL.indexOf('http') !== 0){
+        msg.className = 'msg ng';
+        msg.textContent = '現在フォームをご利用いただけません。時間をおいて再度お試しください。';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '送信中…';
+
+      // Apps Script が確実に解釈できる形式で送る
+      var data = new URLSearchParams();
+      new FormData(cf).forEach(function(v, k){ data.append(k, v); });
+
+      fetch(GAS_URL, { method:'POST', body:data })
+        .then(function(res){ return res.json().catch(function(){ return {ok:true}; }); })
+        .then(function(json){
+          if (json && json.ok === false) throw new Error(json.error || 'ng');
+          cf.reset();
+          msg.className = 'msg ok';
+          msg.textContent = '送信しました。内容を確認のうえ、担当者よりご連絡いたします。';
+        })
+        .catch(function(){
+          msg.className = 'msg ng';
+          msg.textContent = '送信に失敗しました。時間をおいて再度お試しください。';
+        })
+        .finally(function(){
+          btn.disabled = false;
+          btn.textContent = '送信する';
+        });
+    });
+  }
+})();
+</script>
+</body>
+</html>
